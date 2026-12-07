@@ -82,7 +82,7 @@ p{margin:0}
 .lead{margin-top:18px;color:var(--mute);font-size:clamp(16px,1.3vw,18px);max-width:46ch}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;margin-top:30px}
 
-.hero-art{position:relative;aspect-ratio:1/.9;perspective:1400px;--mx:0;--my:0}
+.hero-art{position:relative;aspect-ratio:1/1.08;perspective:1400px;--mx:0;--my:0}
 .card{position:absolute;display:block;text-decoration:none;color:var(--ink);transform-style:preserve-3d;
   transform:translate3d(calc(var(--mx) * var(--d) * 20px),calc(var(--my) * var(--d) * 16px),0) rotateY(calc(var(--mx) * 6deg)) rotateX(calc(var(--my) * -5deg));
   transition:transform .7s cubic-bezier(.2,.7,.2,1),scale .6s cubic-bezier(.2,.8,.2,1.15),filter .6s ease}
@@ -95,20 +95,18 @@ p{margin:0}
 .phone-mini{border-radius:22px;padding:4px;background:#0A0B0E;box-shadow:0 0 0 1px #3A3B42,0 40px 70px -20px rgba(0,0,0,.85),0 24px 70px -30px color-mix(in oklab,var(--c) 70%,transparent)}
 .phone-mini img{border-radius:18px}
 .tag{position:absolute;left:12px;bottom:-15px;padding:5px 12px;border-radius:99px;background:var(--c);color:#121319;font:650 13px var(--text);white-space:nowrap;opacity:0;translate:0 8px;transition:opacity .4s,translate .4s;box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
-.c-kafe{left:0;top:7%;width:64%;z-index:2}
-.c-velos{right:-4%;top:-1%;width:58%;z-index:3}
-.c-rig{left:2%;bottom:4%;width:54%;z-index:1}
-.c-metro{right:-4%;bottom:4%;width:50%;z-index:4}
+.c-kafe{left:0;top:4%;width:60%;z-index:2}
+.c-velos{right:-4%;top:-1%;width:54%;z-index:3}
+.c-rig{left:-2%;bottom:4%;width:52%;z-index:1}
+.c-metro{right:-4%;bottom:2%;width:48%;z-index:4}
 .c-metro .tag{left:50%;translate:-50% 8px}
-.c-paw{left:-5%;top:43%;width:18%;z-index:5}
-.c-paw .tag{left:50%;translate:-50% 8px}
-.c-paw .cframe.phone-mini{background:#0A0B0E}
+.c-paw{left:14%;top:34%;width:52%;z-index:5}
 .hero-art.live .card:not(.on){filter:saturate(.8) brightness(.82)}
 .hero-art.live .c-velos:not(.on),.hero-art.live .c-metro:not(.on),.hero-art.live .c-paw:not(.on){filter:none}
 .card.on{scale:1.045;z-index:6}
 .card.on .cframe{box-shadow:0 0 0 1.5px var(--c),0 50px 90px -30px rgba(0,0,0,.9),0 30px 100px -20px color-mix(in oklab,var(--c) 80%,transparent)}
 .card.on .tag,.card:hover .tag,.card:focus-visible .tag{opacity:1;translate:0 0}
-.c-metro.on .tag,.c-metro:hover .tag,.c-metro:focus-visible .tag,.c-paw.on .tag,.c-paw:hover .tag,.c-paw:focus-visible .tag{translate:-50% 0}
+.c-metro.on .tag,.c-metro:hover .tag,.c-metro:focus-visible .tag{translate:-50% 0}
 
 .ticker{position:relative;overflow:hidden;border-block:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);padding:15px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .tk{display:flex;width:max-content;animation:tick 46s linear infinite}
@@ -345,7 +343,7 @@ figcaption{font-weight:600;font-size:15px;margin-bottom:14px}
   .c-velos{right:-2%;top:-3%;width:54%}
   .c-rig{left:-2%;bottom:0;width:52%}
   .c-metro{right:-2%;bottom:2%;width:51%}
-  .c-paw{left:-4%;top:48%;width:17%}
+  .c-paw{left:12%;top:34%;width:52%}
   .info,.game,.about,.group{grid-template-columns:minmax(0,1fr)}
   .head{position:static}
   .game .art{order:0}
@@ -366,7 +364,7 @@ figcaption{font-weight:600;font-size:15px;margin-bottom:14px}
   .talkbox .caption{min-height:3.9em}
   .act-slot{justify-content:center}
   .tag{opacity:1;translate:0 0;font-size:12px;padding:4px 10px}
-  .c-metro .tag,.c-paw .tag{translate:-50% 0}
+  .c-metro .tag{translate:-50% 0}
 }
 @media (max-width:600px){
   body{font-size:16px}
