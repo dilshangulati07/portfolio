@@ -27,6 +27,7 @@ body[data-scene=velos]{--a1:#22C3E6;--a2:#3E63FF;--a3:#45E0D0;--a4:#5B5CFF}
 body[data-scene=rigsmith]{--a1:#9B5CFF;--a2:#C45CFF;--a3:#5866FF;--a4:#8A4DFF}
 body[data-scene=kafe]{--a1:#E99A55;--a2:#FF8E5E;--a3:#C98545;--a4:#FFC07A}
 body[data-scene=metro]{--a1:#5DBE3A;--a2:#2D7BD4;--a3:#3FC08E;--a4:#A4D33A}
+body[data-scene=trips]{--a1:#F5A623;--a2:#FF7A66;--a3:#E0A030;--a4:#FFC56B}
 body[data-scene=pawcircle]{--a1:#F2862E;--a2:#FFB36B;--a3:#E07A3A;--a4:#FFCF8A}
 body[data-scene=more]{--a1:#FF9A62;--a2:#7B5CFF;--a3:#E0705A;--a4:#FFB36B}
 body[data-scene=about]{--a1:#2EC5E6;--a2:#7B5CFF;--a3:#4FB3FF;--a4:#45D6B0}
@@ -101,6 +102,8 @@ p{margin:0}
 .c-metro{right:-4%;bottom:2%;width:48%;z-index:4}
 .c-metro .tag{left:50%;translate:-50% 8px}
 .c-paw{left:14%;top:34%;width:52%;z-index:5}
+.c-trips{right:-6%;top:28%;width:44%;z-index:0}
+.c-trips .tag{left:auto;right:12px}
 .hero-art.live .card:not(.on){filter:saturate(.8) brightness(.82)}
 .hero-art.live .c-velos:not(.on),.hero-art.live .c-metro:not(.on),.hero-art.live .c-paw:not(.on){filter:none}
 .card.on{scale:1.045;z-index:6}
@@ -344,6 +347,7 @@ figcaption{font-weight:600;font-size:15px;margin-bottom:14px}
   .c-rig{left:-2%;bottom:0;width:52%}
   .c-metro{right:-2%;bottom:2%;width:51%}
   .c-paw{left:12%;top:34%;width:52%}
+  .c-trips{right:0;top:30%;width:46%}
   .info,.game,.about,.group{grid-template-columns:minmax(0,1fr)}
   .head{position:static}
   .game .art{order:0}
