@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dilshan Gulati</title>
-<meta name="description" content="Dilshan Gulati, IT student in Bangkok. I built Velos, a voice assistant that runs my PC, plus Thai Trips, Rigsmith, Kafé Thailand, Metro Buddy and PetCircle. Looking for an internship from January 2027.">
+<meta name="description" content="Dilshan Gulati, IT student in Bangkok. I built Velos, a voice assistant that runs my PC, plus Thai Trips, Stay Thailand, Rigsmith, Kafé Thailand, Metro Buddy and PetCircle. Looking for an internship from January 2027.">
 <meta name="theme-color" content="#1D1E23">
 <link rel="canonical" href="https://dilshangulati.pages.dev/">
 <meta property="og:type" content="website">
@@ -70,7 +70,7 @@
 
   <section class="work" id="work" data-scene="hero" aria-labelledby="work-h">
     <div class="intro">
-      <h2 id="work-h">Five things I built, and use</h2>
+      <h2 id="work-h">Seven things I built, and use</h2>
       <p>Each one runs, has tests, and started as a problem I had myself.</p>
     </div>
 
@@ -274,6 +274,50 @@
           <p class="links"><a class="btn" href="https://metro-buddy.pages.dev" target="_blank" rel="noopener">Open the live site</a><a class="btn ghost" href="https://github.com/dilshangulati07/metro-buddy" target="_blank" rel="noopener">Code on GitHub</a></p>
         </div>
       </div>
+
+
+    <!-- Stay Thailand -->
+    <article class="proj" id="stay" data-scene="stay" style="--light:#C9A45A">
+      <div class="stage">
+        <div class="rig duo">
+          <figure class="device browser">
+            <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">stay-thailand.pages.dev</span></div>
+            <div class="screen"><img id="stay-shot" src="img/stay-results.webp" width="1600" height="1000" alt="Stay Thailand results for a couple who want a river view and a pool: hotels shown as key tags with a match percentage, views, floors, nearest BTS station and walking time." loading="lazy" decoding="async"></div>
+          </figure>
+          <figure class="device phone">
+            <img src="img/stay-phone.webp" width="600" height="1298" alt="Stay Thailand on a phone: Bangkok hotels with a garden view and a pool, each with its match and nearest station." loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+      <div class="thumbs" data-for="#stay-shot" role="group" aria-label="Stay Thailand screens">
+        <button type="button" aria-pressed="true" data-src="img/stay-results.webp" data-alt="Stay Thailand results for a couple who want a river view and a pool: hotels shown as key tags with a match percentage, views, floors, nearest BTS station and walking time."><img src="img/t/stay-results.webp" alt="" width="256" height="160" loading="lazy"><span>Results</span></button>
+        <button type="button" aria-pressed="false" data-src="img/stay-home.webp" data-alt="The Stay Thailand home page: the headline A room that fits the trip, and the three steps."><img src="img/t/stay-home.webp" alt="" width="256" height="160" loading="lazy"><span>Home</span></button>
+        <button type="button" aria-pressed="false" data-src="img/stay-finder.webp" data-alt="The check-in card: where, area, trip type, view, must-haves, budget, stars, near BTS/MRT and high floors."><img src="img/t/stay-finder.webp" alt="" width="256" height="160" loading="lazy"><span>Check-in card</span></button>
+        <button type="button" aria-pressed="false" data-src="img/stay-detail.webp" data-alt="A hotel's details: price band, nearest station, views, live-price buttons for Agoda and Booking.com with dates, and links to cafés nearby and the BTS route."><img src="img/t/stay-detail.webp" alt="" width="256" height="160" loading="lazy"><span>Hotel details</span></button>
+        <button type="button" aria-pressed="false" data-src="img/stay-wishes.webp" data-alt="Room wishes: high floor, quiet room, garden view and late check-out turned into a polite note to the hotel in Thai."><img src="img/t/stay-wishes.webp" alt="" width="256" height="160" loading="lazy"><span>Room wishes</span></button>
+      </div>
+      <div class="info">
+        <div class="head">
+          <h3>Stay Thailand</h3>
+          <p class="pitch">A hotel finder that matches the room to the trip: the view, the pool, the floor, the budget and the walk to BTS or MRT.</p>
+          <p class="kind">Web app, 2026, solo</p>
+        </div>
+        <div class="body">
+          <p>You fill in a check-in card (trip type, the view you want, must-haves like a pool, rooftop, spa or hotel boat, budget, stars, near a station, high floors) and Stay Thailand ranks hand-picked hotels with a match score and the reasons behind it, shown as hotel key tags. No free source knows which floor or view a room will get, so instead of faking it the site writes a polite room-request note in English and Thai, and the live-price buttons open Agoda, Booking.com and Google with your dates. It is the fourth site in my Thailand set: every hotel links to cafés nearby on Kafé Thailand, the BTS/MRT route on Metro Buddy and trains or buses on Thai Trips, and those sites link back.</p>
+          <figure class="bars split" aria-label="86 hand-picked hotels plus 3,141 more from Wikidata">
+            <figcaption><span data-count="3227">3,227</span> hotels on the map</figcaption>
+            <span class="track"><span class="fill a" style="--w:3%"></span><span class="fill b" style="--w:97%"></span></span>
+            <p class="legend"><span><i class="k a"></i>86 hand-picked, with sources</span><span><i class="k b"></i>3,141 more from Wikidata</span></p>
+          </figure>
+          <ul class="facts">
+            <li><span data-count="57">57</span> Bangkok hotels with their nearest station worked out</li>
+            <li><span data-count="17">17</span> room wishes, in English and Thai</li>
+          </ul>
+          <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript modules</span><span>Leaflet</span><span>Wikidata</span><span>Cloudflare</span></p>
+          <p class="links"><a class="btn" href="https://stay-thailand.pages.dev" target="_blank" rel="noopener">Open the live site</a><a class="btn ghost" href="https://github.com/dilshangulati07/stay-thailand" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </div>
+      </div>
+    </article>
 
     <!-- Thai Trips -->
     <article class="proj" id="trips" data-scene="trips" style="--light:#F5A623">
