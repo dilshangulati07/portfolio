@@ -370,7 +370,7 @@ if (!reduce && 'IntersectionObserver' in window) {
     });
     h.classList.add('reveal');
   });
-  const groups = ['.intro p', '.info .head', '.info .body', '.thumbs', '.talkbox', '.game .art', '.g-text', '.team', '.a-text p', '.a-side', '.rework', '.ops li', '.contact > p', '.mail', '.contact .cta'];
+  const groups = ['.intro p', '.info .head', '.info .body', '.thumbs', '.talkbox', '.game .art', '.g-text', '.team', '.a-text p', '.a-side', '.ops li', '.contact > p', '.mail', '.contact .cta'];
   groups.forEach(sel => $$(sel).forEach((el, k) => {
     el.classList.add('reveal');
     if (sel === '.team' || sel === '.a-text p') el.style.setProperty('--rd', (k % 3) * .12 + 's');

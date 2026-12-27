@@ -11,7 +11,7 @@
 <meta property="og:title" content="Dilshan Gulati">
 <meta property="og:description" content="Final-year IT student in Bangkok. 1st Runner-up, AI Game Making, AI &amp; Robotics Hackathon and Competitions 2026 (Bangkok Bank × MIT Media Lab) with The Last Frequency, plus a voice assistant, a 3D PC builder and four sites for getting around Thailand.">
 <meta property="og:url" content="https://dilshangulati.pages.dev/">
-<meta property="og:image" content="https://dilshangulati.pages.dev/og.png?v=2">
+<meta property="og:image" content="https://dilshangulati.pages.dev/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dilshan Gulati: 1st Runner-up, AI Game Making, AI &amp; Robotics Hackathon and Competitions 2026 (Bangkok Bank × MIT Media Lab), with The Last Frequency.">
@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Dilshan Gulati", "url": "https://dilshangulati.pages.dev/", "email": "mailto:dilshangulati07@gmail.com", "jobTitle": "IT student", "award": "1st Runner-up, AI Game Making, AI & Robotics Hackathon and Competitions 2026 (Bangkok Bank × MIT Media Lab)", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Siam University"}, "address": {"@type": "PostalAddress", "addressLocality": "Bangkok", "addressCountry": "TH"}, "knowsLanguage": ["English", "Hindi", "Punjabi"], "sameAs": ["https://github.com/dilshangulati07", "https://www.linkedin.com/in/dilshan-gulati-b351913b2/"]}</script>
 <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
@@ -83,17 +83,21 @@
     </div>
 
     <!-- The Last Frequency -->
-    <article class="proj big" id="tlf" data-scene="tlf" style="--light:#FF6B5E">
+    <article class="proj big" id="tlf" data-scene="tlf" style="--light:#6F8CFF">
       <div class="stage">
         <div class="rig">
-          <!-- TODO: replace with the game screenshot from img/incoming/ (none supplied yet) -->
-          <div class="device tlf-card" role="img" aria-label="The Last Frequency title card">
-            <span class="tlf-dial" aria-hidden="true"></span>
-            <span class="tlf-title">The Last Frequency</span>
-            <span class="tlf-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="tlf-sub">Theme: Save the World</span>
-          </div>
+          <figure class="device win game-win">
+            <div class="bar"><span class="t"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/></svg>The Last Frequency</span><span class="ctl" aria-hidden="true"><i class="min"></i><i class="max"></i><i class="x"></i></span></div>
+            <img id="tlf-shot" src="img/tlf-forest.webp" width="1600" height="900" alt="The Dead Forest at night: a radio tower against the moon and a lit cabin at the end of the road." loading="lazy" decoding="async">
+          </figure>
         </div>
+      </div>
+      <div class="thumbs" data-for="#tlf-shot" role="group" aria-label="The Last Frequency screens">
+        <button type="button" aria-pressed="true" data-src="img/tlf-forest.webp" data-alt="The Dead Forest at night: a radio tower against the moon and a lit cabin at the end of the road."><img src="img/t/tlf-forest.webp" alt="" width="256" height="144" loading="lazy"><span>Dead Forest</span></button>
+        <button type="button" aria-pressed="false" data-src="img/tlf-echo.webp" data-alt="An Echo up close on the forest road, caught in the flashlight, its eyes and veins glowing."><img src="img/t/tlf-echo.webp" alt="" width="256" height="144" loading="lazy"><span>An Echo</span></button>
+        <button type="button" aria-pressed="false" data-src="img/tlf-lab.webp" data-alt="The lab in the Forgotten Facility: glowing tanks, consoles and a hologram figure on a platform."><img src="img/t/tlf-lab.webp" alt="" width="256" height="144" loading="lazy"><span>The facility</span></button>
+        <button type="button" aria-pressed="false" data-src="img/tlf-boss.webp" data-alt="The boss in the reactor, facing you, with its weak spot glowing amber."><img src="img/t/tlf-boss.webp" alt="" width="256" height="144" loading="lazy"><span>The boss</span></button>
+        <button type="button" aria-pressed="false" data-src="img/tlf-cabin.webp" data-alt="A cabin in the Dead Forest with a lit window and a green light on the road."><img src="img/t/tlf-cabin.webp" alt="" width="256" height="144" loading="lazy"><span>The cabin</span></button>
       </div>
       <div class="info">
         <div class="head">
@@ -103,34 +107,36 @@
           <p class="kind">Browser game, December 2026, team of two</p>
         </div>
         <div class="body">
-          <p>It is 2049. Elias follows his daughter Mara’s voice on an old radio, through a dead forest, a research facility and a flooded mine, to the signal she has been holding back for three years. There he has to choose, and the game has two endings. A first playthrough takes about 15 minutes.</p>
+          <p>It is 2049. Elias follows his daughter Mara’s voice on an old radio to the signal she has been holding back for three years. Two endings, about 15 minutes.</p>
           <ul class="facts">
-            <li>Radio frequency puzzles: tune a lock by matching its waveform</li>
-            <li>Two weapons: the signal emitter and the Resonance Cannon</li>
-            <li>Blind enemies that hunt by sound, so you hide and hold your breath</li>
-            <li>Quick-time events when something grabs you</li>
-            <li>A boss fight in three phases</li>
+            <li>Radio frequency puzzles and two weapons</li>
+            <li>Blind enemies that hunt by sound: hide and hold your breath</li>
+            <li>Quick-time events and a boss fight in three phases</li>
             <li>Voiced cutscenes</li>
           </ul>
-          <p><b>How we built it.</b> The competition ruled out game engines, so it is plain JavaScript: three.js for the 3D, Rapier for physics and Vite to build it. We used AI openly. Claude Code did the programming, Claude helped us plan, Tripo made the 3D characters and ElevenLabs made the voices and sound. The other models and textures are CC-licensed from Sketchfab and Poly Haven, all credited.</p>
-          <p><b>My part.</b> We split the work by area. I set up the game loop and the player, then built the facility, the mine tunnel and the reactor, the enemies, the combat, the boss and the menus. Overnight I added the stealth, the quick-time events, the radio powers, the cutscene player and the first-person hands. My teammate Sudasun wrote the story and the dialogue, built the forest and the cutscenes, and made all the voice, sound and music.</p>
+          <p><b>My part.</b> I built the facility, tunnel and reactor, the enemies, combat, the boss and the menus. Sudasun wrote the story and made the forest, the cutscenes and all the audio.</p>
+          <details class="fold">
+            <summary>How we built it<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+            <p>No game engine, by competition rule: JavaScript with three.js, Rapier and Vite. We used AI openly: Claude Code for the programming, Claude for planning, Tripo for the 3D characters and ElevenLabs for voice and sound. Other models and textures are CC-licensed from Sketchfab and Poly Haven, all credited.</p>
+          </details>
+          <details class="fold">
+            <summary>Overnight rework<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+            <p>We made the top 3 on 17 December, reworked the game overnight from the mentors’ feedback, and pitched the final build on 18 December.</p>
+            <ol class="rework">
+              <li><b>“Hook the player in 5 seconds”</b><span>A 10-second cold open</span></li>
+              <li><b>“Tell the story with cutscenes”</b><span>Voiced cutscenes</span></li>
+              <li><b>“The gun is hard to find”</b><span>It now waits in plain view</span></li>
+              <li><b>“The first fight comes too late”</b><span>An enemy appears seconds after you arm</span></li>
+              <li><b>“More stealth”</b><span>Blind enemies, noise, hiding and holding your breath</span></li>
+              <li><b>“Make fights physical”</b><span>Quick-time events</span></li>
+              <li><b>“Use the radio as a power”</b><span>Lure, stun and jam</span></li>
+              <li><b>“Readable boss weak spots”</b><span>Crystals glow when exposed</span></li>
+            </ol>
+          </details>
           <p class="tags"><span>JavaScript</span><span>three.js</span><span>Rapier</span><span>Vite</span><span>Claude Code</span><span>Tripo</span><span>ElevenLabs</span></p>
           <p class="links"><a class="btn" href="https://scheppers.itch.io/the-last-frequency" target="_blank" rel="noopener">Play the game</a><a class="btn ghost" href="https://github.com/scheppersstudio/the-last-frequency" target="_blank" rel="noopener">Code on GitHub</a><a class="btn ghost" href="https://www.media.mit.edu/events/game-making/" target="_blank" rel="noopener">Official event page</a></p>
         </div>
       </div>
-      <figure class="how rework" aria-labelledby="rework-cap">
-        <figcaption id="rework-cap"><b>Overnight rework</b><span>We made the top 3 on 17 December, turned the mentors’ feedback into the game overnight, and pitched the final build on 18 December.</span></figcaption>
-        <ol>
-          <li><b>“Hook the player in 5 seconds”</b><span>A 10-second cold open: static, Mara’s voice, “missing 3 years”, then 2049 and the wreck.</span></li>
-          <li><b>“Tell the story with cutscenes”</b><span>Voiced cutscenes for the opening, the heart of the signal and the final choice.</span></li>
-          <li><b>“The gun is hard to find, and the first fight comes too late”</b><span>The emitter now waits in plain view up the road, and the first enemy appears seconds after you take it.</span></li>
-          <li><b>“More stealth: they hear, they don’t see”</b><span>The enemies went blind. Every move makes noise, and you can hide and hold your breath while they search.</span></li>
-          <li><b>“Make fights physical”</b><span>Quick-time events: break free of a grab, dodge a rockfall and the boss’s slam.</span></li>
-          <li><b>“Use the radio as a power”</b><span>The radio can now lure, stun and jam. Jamming leaves the boss deaf for 5 seconds.</span></li>
-          <li><b>“The boss needs readable weak spots”</b><span>Its crystals glow when they are exposed, and Mara calls out each opening.</span></li>
-          <li><b>“The hands look unfinished. Use more sounds”</b><span>Gloved first-person hands, 43 new sounds and 37 new voiced lines.</span></li>
-        </ol>
-      </figure>
     </article>
   </section>
 
@@ -598,6 +604,6 @@
   <a href="#top">Back to top</a>
 </footer>
 
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>
