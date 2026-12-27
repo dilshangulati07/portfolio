@@ -310,27 +310,48 @@ lb.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') lbStep(-1);
 });
 
-/* ---------- hero: "I build ..." line and the floating project cards ---------- */
-const art = $('#hero-art'), rws = $$('.rw'), cards = $$('.hero-art .card');
-let ri = 0, rotTimer = null, paused = false;
-const showRot = i => {
-  if (i === ri && rws[i].classList.contains('on')) { cards.forEach(c => c.classList.toggle('on', +c.dataset.i === i)); return; }
-  const prev = rws[ri];
-  prev.classList.remove('on'); prev.classList.add('out');
-  setTimeout(() => prev.classList.remove('out'), 700);
-  ri = i; rws[ri].classList.add('on');
-  cards.forEach(c => c.classList.toggle('on', +c.dataset.i === ri));
+/* ---------- hero: "I build ..." line and the card that lights up with it ----------
+   One phrase at a time: fade the old one out, and only when that has finished swap in the next.
+   Leaving the tab stops everything and shows the current phrase in full; coming back starts a fresh wait.
+   Pointing at a card goes to its phrase and holds it there. */
+const rws = $$('.rw'), cards = $$('.hero-art .card');
+let ri = 0, rotTimer = 0, rotAnim = null, held = false;
+const light = i => cards.forEach(c => c.classList.toggle('on', +c.dataset.i === i));
+const rotStop = () => {
+  clearTimeout(rotTimer);
+  if (rotAnim) { rotAnim.onfinish = null; rotAnim.cancel(); rotAnim = null; }
 };
-const startRot = () => { clearInterval(rotTimer); rotTimer = setInterval(() => { if (!paused && !document.hidden) showRot((ri + 1) % rws.length); }, 2800); };
+const rotFade = (from, to, ms, then) => {
+  rotAnim = rws[ri].animate({ opacity: [from, to] }, { duration: ms, easing: 'ease', fill: 'forwards' });
+  rotAnim.onfinish = then;
+};
+const rotWait = () => {
+  rotStop(); light(ri);
+  if (!held) rotTimer = setTimeout(() => rotTo((ri + 1) % rws.length), 2300);
+};
+const rotTo = i => {
+  const now = +getComputedStyle(rws[ri]).opacity; // carry on from here if a fade was under way
+  rotStop(); light(i);
+  if (i === ri) { rotFade(now, 1, 200, rotWait); return; }
+  rotFade(now, 0, 320, () => {
+    rws[ri].classList.remove('on');
+    rotStop();
+    ri = i;
+    rws[ri].classList.add('on');
+    rotFade(0, 1, 420, rotWait);
+  });
+};
 if (!reduce) {
-  art.classList.add('live');
-  cards.forEach(c => c.classList.toggle('on', +c.dataset.i === 0));
-  setTimeout(startRot, 1600);
+  $('#hero-art').classList.add('live');
+  if (!document.hidden) rotWait();
+  document.addEventListener('visibilitychange', () => document.hidden ? rotStop() : rotWait());
+  const hold = c => { held = true; rotTo(+c.dataset.i); };
+  const release = () => { held = false; if (!rotAnim) rotWait(); }; // a running fade starts the next wait itself
   cards.forEach(c => {
-    c.addEventListener('pointerenter', () => { paused = true; showRot(+c.dataset.i); });
-    c.addEventListener('pointerleave', () => { paused = false; startRot(); });
-    c.addEventListener('focus', () => { paused = true; showRot(+c.dataset.i); });
-    c.addEventListener('blur', () => { paused = false; });
+    c.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') hold(c); });
+    c.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') release(); });
+    c.addEventListener('focus', () => { if (c.matches(':focus-visible')) hold(c); });
+    c.addEventListener('blur', () => { if (held) release(); });
   });
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     let raf = 0, px = 0, py = 0;
@@ -341,11 +362,6 @@ if (!reduce) {
         raf = 0;
         document.documentElement.style.setProperty('--px', px + 'px');
         document.documentElement.style.setProperty('--py', py + 'px');
-        if (window.scrollY < innerHeight) {
-          const r = art.getBoundingClientRect();
-          art.style.setProperty('--mx', Math.max(-1, Math.min(1, (px - (r.left + r.width / 2)) / (innerWidth / 2))).toFixed(3));
-          art.style.setProperty('--my', Math.max(-1, Math.min(1, (py - (r.top + r.height / 2)) / (innerHeight / 2))).toFixed(3));
-        }
       });
     }, { passive: true });
   }
@@ -370,15 +386,17 @@ if (!reduce && 'IntersectionObserver' in window) {
     });
     h.classList.add('reveal');
   });
-  const groups = ['.intro p', '.info .head', '.info .body', '.thumbs', '.talkbox', '.game .art', '.g-text', '.team', '.a-text p', '.a-side', '.ops li', '.contact > p', '.mail', '.contact .cta'];
+  const groups = ['.intro p', '.filters', '.wcard', '.info .head', '.info .body', '.thumbs', '.talkbox', '.a-text p', '.a-side', '.ops li', '.contact > p', '.mail', '.contact .cta'];
   groups.forEach(sel => $$(sel).forEach((el, k) => {
     el.classList.add('reveal');
-    if (sel === '.team' || sel === '.a-text p') el.style.setProperty('--rd', (k % 3) * .12 + 's');
+    if (sel === '.wcard') el.style.setProperty('--rd', (k % 3) * .08 + 's');
+    if (sel === '.a-text p') el.style.setProperty('--rd', (k % 3) * .12 + 's');
     if (sel === '.info .body') el.style.setProperty('--rd', '.12s');
   }));
+  /* the huge top margin counts everything above the screen as seen, so a fast scroll or a jump can't skip a block */
   const revIO = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('shown'); revIO.unobserve(e.target); }
-  }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  }), { threshold: 0, rootMargin: '1000000px 0px 0px 0px' });
   $$('.reveal').forEach(el => revIO.observe(el));
 
   /* numbers count up */
@@ -396,6 +414,15 @@ if (!reduce && 'IntersectionObserver' in window) {
   }), { threshold: .8 });
   $$('[data-count]').forEach(el => cIO.observe(el));
 }
+
+/* ---------- all work: filters ---------- */
+const fBtns = $$('.filters button'), wcards = $$('.wcard');
+$('.filters').addEventListener('click', e => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  fBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const f = b.dataset.f;
+  wcards.forEach(c => { c.hidden = f !== 'all' && c.dataset.cat !== f; if (!c.hidden) c.classList.add('shown'); });
+});
 
 /* ---------- copy email ---------- */
 $('#copy').addEventListener('click', e => copyEmail(e.currentTarget));
