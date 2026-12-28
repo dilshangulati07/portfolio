@@ -1,9 +1,9 @@
 @font-face{font-family:SX;src:url(fonts/sofia-xc.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:SS;src:url(fonts/sofia-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:SXF;src:local("Arial Narrow"),local("Roboto Condensed");font-display:swap}
-:root{color-scheme:dark;--bg:#121319;--card:#191A21;--ink:#F0EEE8;--mute:#CFCEC9;--cap:#D3D2CD;--lab:#D2D1CC;--hi:#fff;--on:#121314;--line:#F0EEE824;--acc:#F0A878;--panel:rgba(13,14,20,.42);--soft:rgba(255,255,255,.055);--pill:rgba(255,255,255,.12);--edge:rgba(255,255,255,.2);--shade:0 22px 50px -18px rgba(0,0,0,.65);--g1:#2EC5E64D;--g2:#7B5CFF4D;--g3:#F0A26238;--g4:#6CC24A3D;--spot:rgba(255,255,255,.06);--dot:rgba(255,255,255,.09);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .0275 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+:root{color-scheme:dark;--bg:#121319;--card:#191A21;--ink:#F0EEE8;--mute:#CFCEC9;--cap:#D3D2CD;--lab:#D2D1CC;--hi:#fff;--on:#121314;--line:#F0EEE824;--acc:#F0A878;--panel:rgba(13,14,20,.42);--soft:rgba(255,255,255,.055);--pill:rgba(255,255,255,.12);--edge:rgba(255,255,255,.2);--sheen:rgba(255,255,255,.09);--sweep:rgba(240,168,120,.22);--shade:0 22px 50px -18px rgba(0,0,0,.65);--g1:#2EC5E64D;--g2:#7B5CFF4D;--g3:#F0A26238;--g4:#6CC24A3D;--spot:rgba(255,255,255,.06);--dot:rgba(255,255,255,.09);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .0275 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 --u:clamp(.78px,min(100vw/1280,max(.86px,100vh/830)),1.5px);--t:calc(var(--u)*.5 + .5px)}
-:root[data-theme=light]{color-scheme:light;--bg:#F4F1EB;--card:#FBF9F5;--ink:#17181A;--mute:#4F4D49;--cap:#484642;--lab:#33322F;--hi:#000;--on:#F4F1EB;--line:#17181A2B;--acc:#8F3D14;--panel:rgba(255,255,255,.4);--soft:rgba(255,255,255,.62);--pill:rgba(23,24,26,.1);--edge:rgba(23,24,26,.22);--shade:0 22px 46px -20px rgba(60,40,25,.42);--g1:#2EC5E638;--g2:#7B5CFF2B;--g3:#F0A26240;--g4:#6CC24A2E;--spot:rgba(255,255,255,.45);--dot:rgba(23,24,26,.13);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .0275 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light;--bg:#F4F1EB;--card:#FBF9F5;--ink:#17181A;--mute:#4F4D49;--cap:#484642;--lab:#33322F;--hi:#000;--on:#F4F1EB;--line:#17181A2B;--acc:#8F3D14;--panel:rgba(255,255,255,.4);--soft:rgba(255,255,255,.62);--pill:rgba(23,24,26,.1);--edge:rgba(23,24,26,.22);--sheen:rgba(255,255,255,.3);--sweep:rgba(255,255,255,.9);--shade:0 22px 46px -20px rgba(60,40,25,.42);--g1:#2EC5E638;--g2:#7B5CFF2B;--g3:#F0A26240;--g4:#6CC24A2E;--spot:rgba(255,255,255,.45);--dot:rgba(23,24,26,.13);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .0275 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 img,svg{display:block}
@@ -27,10 +27,20 @@ body{color:var(--ink);font:400 calc(var(--t)*17.5)/1.5 SS,"Segoe UI",sans-serif;
 @keyframes d2{to{transform:translate(-18vmax,20vmax) scale(.9)}}
 @keyframes d3{to{transform:translate(26vmax,-14vmax) scale(1.12)}}
 @keyframes d4{to{transform:translate(-20vmax,-18vmax) scale(1.2)}}
+.sky s{position:absolute;inset:0 0 auto;height:0;will-change:transform,opacity;animation:sway 11s ease-in-out infinite alternate,twinkle 4.5s ease-in-out infinite alternate}
+.sky u{display:block;will-change:transform;animation:float 90s linear infinite}
+.sky s:nth-of-type(2){animation-duration:14s,6s;animation-delay:-5s,-3s}
+.sky s:nth-of-type(2) u{animation-duration:65s}
+.sky s:nth-of-type(3){animation-duration:9s,3.6s;animation-delay:-3s,-1s}
+.sky s:nth-of-type(3) u{animation-duration:48s}
+.sky s:nth-of-type(4) u{animation-duration:38s}
+@keyframes float{to{transform:translateY(var(--h))}}
+@keyframes sway{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
 body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
 body::before{background:var(--grain)}
 body::after{background:radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/28px 28px;-webkit-mask:radial-gradient(60% 65% at 72% 45%,#000,transparent);mask:radial-gradient(60% 65% at 72% 45%,#000,transparent)}
-.paused .sky i,.paused .slide{animation-play-state:paused}
+
 
 /* ---------- header: lies over the first screen; a rounded bar appears behind it once you scroll ---------- */
 .bar{position:fixed;inset:0 0 auto;z-index:10}
@@ -76,11 +86,12 @@ body::after{background:radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/28p
 .slide[data-p="1"],.slide[data-p="-1"]{z-index:1;opacity:1;visibility:visible;animation:bob 5s ease-in-out infinite alternate}
 .slide[data-p="1"]{transform:translateX(calc(var(--s) + var(--d)*.4)) scale(.8)}
 .slide[data-p="-1"]{transform:translateX(calc(var(--d)*.4 - var(--s))) scale(.8);animation-delay:-3s}
-.slide[data-p="0"]{z-index:2;opacity:1;visibility:visible;transform:translateX(var(--d))}
+.slide[data-p="0"]{z-index:2;opacity:1;visibility:visible;transform:translateX(var(--d)) perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .slide img{width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
 .slide::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.24;transition:opacity .6s}
 .slide[data-p="0"]::after{opacity:0}
 @keyframes bob{from{translate:0 -5px}to{translate:0 7px}}
+.paused .sky *,.paused .show .slide{animation-play-state:paused!important}
 .drag .slide,.js .drag .thumbs button{transition:none}
 .ctl{display:flex;align-items:center;gap:12px;width:var(--w);max-width:100%;margin:calc(var(--u)*20) auto 0}
 .hero .cap{flex:1;display:grid;grid-template-columns:auto 1fr;column-gap:14px;line-height:1.36}
@@ -91,6 +102,13 @@ body::after{background:radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/28p
 .keys button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pill);transition:background .2s,transform .2s}
 .keys button:hover{background:var(--ink);color:var(--on)}
 .keys svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#hold{position:relative}
+#hold svg{grid-area:1/1}
+.ring{position:absolute;inset:0;pointer-events:none}
+.ring i{position:absolute;inset:0 0 0 50%;overflow:hidden}
+.ring i+i{inset:0 50% 0 0}
+.ring b{position:absolute;inset:0;border:2.5px solid var(--acc);border-right:0;border-radius:99px 0 0 99px;transform-origin:100% 50%;left:-100%;right:100%}
+.ring i+i b{left:100%;right:-100%;border:2.5px solid var(--acc);border-left:0;border-radius:0 99px 99px 0;transform-origin:0 50%}
 .keys .play,.paused .keys .stop{display:none}
 .paused .keys .play{display:block}
 html:not(.js) .keys{display:none}
@@ -475,6 +493,28 @@ dialog:focus-visible{outline:0}
   .hero .thumbs button:hover img{opacity:1;transform:translateY(-4px)}
 }
 .hero .btn:active,.btns .btn:not(.line):active,.keys button:active{transform:scale(.96)}
+/* cards tilt towards the mouse, with a soft light under it (script.js sets the angles) */
+.grid a,.loop li,.tuner li{position:relative}
+.grid a::after,.loop li::after,.tuner li::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--sheen),transparent)}
+@media (hover:hover){
+  .grid a:hover,.loop li:hover,.tuner li:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .grid a:hover::after,.loop li:hover::after,.tuner li:hover::after{opacity:1}
+  .btn .i{transition:translate .25s}
+  .btn:hover .i{translate:2px -2px}
+}
+/* a light passes over the award once when it comes into view */
+.plaque{position:relative;overflow:hidden}
+.plaque::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,var(--sweep),transparent);transform:translateX(-110%)}
+.sh h2 i,.caption i{display:inline-block;font-style:normal}
+.wave{display:inline-flex;align-items:center;gap:3px;height:.7em;margin-left:.3em;opacity:.45;transition:opacity .4s}
+.wave i{width:3px;height:100%;border-radius:3px;background:var(--acc);transform:scaleY(.2)}
+.talking .wave{opacity:1}
+.talking .wave i{animation:talk .42s ease-in-out infinite alternate}
+.talking .wave i:nth-child(2n){animation-duration:.31s;animation-delay:-.2s}
+.talking .wave i:nth-child(3){animation-duration:.53s}
+@keyframes talk{to{transform:none}}
+/* day and night open as a circle from the button */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* the highlight behind the chosen tab slides over from the last one (script.js, slidePill) */
 .tabs button,.stops button{position:relative;isolation:isolate}
 .tabs [aria-pressed=true]::before,.tabs [aria-selected=true]::before,.stops [aria-selected=true]::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:99px;background:var(--pill);transform-origin:0 0}

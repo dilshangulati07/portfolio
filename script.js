@@ -22,10 +22,16 @@ async function copyEmail(b) {
   b.dataset.was = was; b.textContent = ok ? 'Copied' : EMAIL;
   setTimeout(() => { b.textContent = was; }, 2200);
 }
-const caption = $('#caption'), act = $('#act');
+const caption = $('#caption'), act = $('#act'), talk = $('#talk');
+let quiet = 0;
+const words = (el, text) => el.replaceChildren(...text.split(' ').flatMap((w, i) => { const s = document.createElement('i'); s.textContent = w; return i ? [' ', s] : [s]; }));
 function say(key) {
   const it = ANSWERS[key], [label, to] = it.act, el = document.createElement(to === 'copy' ? 'button' : 'a');
-  caption.textContent = it.a;
+  words(caption, it.a);
+  if (!still()) { // the words come one by one and the small voice bars move while they do
+    $$('i', caption).forEach((w, i) => w.animate([{ opacity: 0, transform: 'translateY(.3em)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: i * 45, easing: 'ease-out', fill: 'backwards' }));
+    talk.classList.add('talking'); clearTimeout(quiet); quiet = setTimeout(() => talk.classList.remove('talking'), it.a.split(' ').length * 45 + 700);
+  }
   el.textContent = label;
   if (to === 'copy') { el.type = 'button'; el.addEventListener('click', () => copyEmail(el)); } else el.href = to;
   act.replaceChildren(el);
@@ -67,6 +73,7 @@ $$('[role=tablist]').forEach(list => {
   });
 });
 
+const touch = matchMedia('(pointer:coarse)').matches;
 const small = s => s.replace('img/', 'img/m/');
 /* ---------- showcase: one card in front, the project before and after it behind, and the strip below; all move together ---------- */
 const WAIT = 5000, EASE = 'cubic-bezier(.2,.8,.2,1)';
@@ -102,7 +109,14 @@ function go(i, byHand) {
 }
 // waits while the mouse is on it, the keyboard is in it, it is out of sight, or a case study is open
 const busy = () => hover || !seen || document.hidden || $('dialog[open]') || $$(':focus-visible', stage).some(e => e.id !== 'hold' && (side.contains(e) || strip.contains(e)));
-function arm() { clearTimeout(timer); if (play) timer = setTimeout(() => { if (busy()) arm(); else go(cur + 1); }, WAIT); }
+const ring = $$('.ring b');
+let lap = [];
+const rest = () => { clearTimeout(timer); lap.forEach(a => a.cancel()); };
+function arm() {
+  rest(); if (!play) return;
+  timer = setTimeout(() => { if (busy()) arm(); else go(cur + 1); }, WAIT);
+  if (!still()) lap = ring.map((b, i) => b.animate([{ transform: 'none' }, { transform: 'rotate(180deg)' }], { duration: WAIT / 2, delay: i * WAIT / 2, fill: 'forwards' })); // fills up until the next project
+}
 function setPlay(on) {
   play = on; root.classList.toggle('paused', !on);
   $('#hold').setAttribute('aria-label', `${on ? 'Pause' : 'Play'} the slideshow and the moving background`);
@@ -119,7 +133,7 @@ deck.addEventListener('click', e => {
   if (i === cur) $('#hero-link').click(); else if (i >= 0) go(i, true);
 });
 [side, strip].forEach(box => {
-  box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; clearTimeout(timer); } });
+  box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; rest(); } });
   box.addEventListener('pointerleave', () => { hover = false; arm(); });
   box.addEventListener('keydown', e => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return;
@@ -142,7 +156,7 @@ deck.addEventListener('click', e => {
     dx = e.clientX - x0;
     if (!dragged) {
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - y0)) return;
-      dragged = true; box.setPointerCapture(e.pointerId); stage.classList.add('drag'); clearTimeout(timer);
+      dragged = true; box.setPointerCapture(e.pointerId); stage.classList.add('drag'); rest();
     }
     mover.style.setProperty('--d', dx + 'px');
   });
@@ -171,6 +185,9 @@ function count(dd) {
   };
   requestAnimationFrame(step); setTimeout(done, ms + 400); // the true number is always put back
 }
+const heads = $$('main .sh h2');
+heads.forEach(x => words(x, x.textContent.trim()));
+const ZOOM = '.grid .pic img,.shot img,.frame img,.strip img,.halves .pic img';
 const rise = new IntersectionObserver(es => {
   let k = 0;
   es.forEach(e => {
@@ -178,13 +195,65 @@ const rise = new IntersectionObserver(es => {
     const el = e.target; rise.unobserve(el);
     if (still()) return;
     if (el.matches('dd')) { count(el); return; }
+    if (el.matches('.plaque')) el.animate([{ transform: 'translateX(-110%)' }, { transform: 'translateX(280%)' }], { duration: 1500, delay: 500, easing: 'ease-in-out', pseudoElement: '::after' });
     if (el.matches('.fill')) { el.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 1000, easing: EASE }); return; }
     if (e.boundingClientRect.top < innerHeight * .6) return; // already well in view, after a jump for example
+    $$(ZOOM, el).forEach(im => im.animate([{ transform: 'scale(1.16)' }, { transform: 'none' }], { duration: 1300, easing: EASE })); // pictures settle into their frames
+    if (el.matches('.sh')) $$('h2 i', el).forEach((w, i) => w.animate([{ opacity: 0, transform: 'translateY(.6em) rotate(4deg)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: 80 + i * 80, easing: EASE, fill: 'backwards' }));
     el.animate([{ opacity: 0, transform: 'translateY(34px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: Math.min(k++, 3) * 70, easing: EASE, fill: 'backwards' });
   });
 });
 $$('main .fill').forEach(f => { f.style.transformOrigin = '0 0'; });
 $$('.sh,.plaque,.duo>*,.tuner li,.grid li,.strip a,.stops button,.halves article,.loop li,.ai,.about .me>*,.tabbox,.mail,.contact .btns,main dd[data-n],.stats dd,main .fill').forEach(el => rise.observe(el));
+
+/* ---------- particles: soft specks in the colours of the glows. Each layer is drawn once, then the graphics chip floats it upwards;
+   the layers have their own speed, twinkle and depth, and on a computer shift against each other as you scroll or move the mouse ---------- */
+{
+  const phone = innerWidth < 1000 || touch, SETS = phone ? [[20, 3, 7, 1], [18, 3, 7, .85]] : [[34, 3, 7, 1], [30, 3, 8, .85], [26, 2.5, 6, .7], [9, 18, 34, .18]]; // how many, smallest, largest, strength
+  const NIGHT = ['#7FE3F7', '#B7A6FF', '#FFC592', '#B5EE96', '#FFFFFF'], DAY = ['#1C8FAA', '#6A4BE0', '#C8661F', '#4E9130', '#8F3D14'];
+  const layers = SETS.map(() => { const l = document.createElement('s'); l.append(document.createElement('u')); $('.sky').append(l); return l; });
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const spots = SETS.map(([n, a, b]) => Array.from({ length: n }, (_, i) => [Math.random(), (i + Math.random()) / n, rnd(a, b), rnd(.45, 1), i % 5]));
+  let W = 0, H = 0, mx = 0, my = 0, tick = 0;
+  function paintLayers() {
+    W = innerWidth; H = innerHeight;
+    const cols = root.dataset.theme === 'light' ? DAY : NIGHT;
+    layers.forEach((l, k) => {
+      const d = document.createElement('canvas'), g = d.getContext('2d'); d.width = W; d.height = H;
+      for (const [x, y, r, a, c] of spots[k]) for (const top of [0, -H, H]) { // drawn over the edge too, so the picture repeats without a seam
+        const X = x * W, Y = y * H + top; if (Y < -r || Y > H + r) continue;
+        const f = g.createRadialGradient(X, Y, 0, X, Y, r);
+        f.addColorStop(0, cols[c]); f.addColorStop(.22, cols[c] + 'CC'); f.addColorStop(.5, cols[c] + '33'); f.addColorStop(1, cols[c] + '00');
+        g.globalAlpha = a * SETS[k][3]; g.fillStyle = f; g.fillRect(X - r, Y - r, r * 2, r * 2);
+      }
+      const u = l.firstChild; u.style.cssText = `height:${H * (phone ? 2 : 3)}px;--h:${-H}px;background-size:${W}px ${H}px;background-image:url(${d.toDataURL()})`;
+    });
+    place();
+  }
+  const DEPTH = [.05, .11, .18, .28];
+  function place() { tick = 0; if (phone) return; layers.forEach((l, k) => { l.style.translate = `${(mx * DEPTH[k] * 160).toFixed(1)}px ${(-(scrollY * DEPTH[k] % H) + my * DEPTH[k] * 160).toFixed(1)}px`; }); }
+  const soon = () => { if (!tick && !still() && play) tick = requestAnimationFrame(place); };
+  paintLayers();
+  if (!phone) addEventListener('scroll', soon, { passive: true });
+  let later = 0; addEventListener('resize', () => { if (innerWidth === W && touch) return; clearTimeout(later); later = setTimeout(paintLayers, 150); }); // a phone's address bar coming and going is no reason to start again
+  new MutationObserver(paintLayers).observe(root, { attributeFilter: ['data-theme'] });
+  if (!touch) addEventListener('pointermove', e => { mx = .5 - e.clientX / W; my = .5 - e.clientY / H; soon(); }, { passive: true });
+}
+
+/* cards and the front picture tilt a little towards the mouse */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const tilt = (box, on, deg) => {
+    box.addEventListener('pointermove', e => {
+      if (still() || stage.matches('.drag')) return;
+      const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      on.style.setProperty('--rx', `${((.5 - y) * deg).toFixed(2)}deg`); on.style.setProperty('--ry', `${((x - .5) * deg).toFixed(2)}deg`);
+      on.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`); on.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    }, { passive: true });
+    box.addEventListener('pointerleave', () => { on.style.removeProperty('--rx'); on.style.removeProperty('--ry'); });
+  };
+  $$('.grid a,.loop li,.tuner li').forEach(el => tilt(el, el, 9));
+  tilt(deck, deck, 10);
+}
 
 /* the glows lean towards the mouse and the light spot follows it; nothing runs while the mouse rests */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
@@ -293,7 +362,6 @@ $('#filters').addEventListener('click', e => {
 
 /* ---------- jump menu ---------- */
 const jump = $('#jump'), jq = $('#jq'), options = $$('#jl [role=option]');
-const touch = matchMedia('(pointer:coarse)').matches;
 let ji = 0;
 const listed = () => options.filter(o => !o.hidden);
 function mark(i) {
@@ -339,7 +407,12 @@ function paint() {
   $('[data-do=theme] span').textContent = dark ? 'Light colours' : 'Dark colours';
   $('meta[name=theme-color]').content = dark ? '#121319' : '#F4F1EB';
 }
-function flipTheme() { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; store('colours', root.dataset.theme); paint(); }
+function flipTheme() {
+  const flip = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; store('colours', root.dataset.theme); paint(); };
+  if (!document.startViewTransition || still() || $('dialog[open]')) return flip();
+  const r = $('#theme').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(flip).ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+}
 $('#theme').addEventListener('click', flipTheme);
 
 /* ---------- header: a background once you scroll, and a line under the part you are reading ---------- */
