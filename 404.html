@@ -1,33 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found, Dilshan Gulati</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-poster.svg" type="image/svg+xml">
+<script>try{let t=localStorage.colours;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-@font-face{font-family:"Onest";src:url(/fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-html{background:#121319}
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;color:#F4F2EE;font:17px/1.6 "Onest",system-ui,sans-serif;overflow:hidden}
-.glow{position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 40% at 30% 30%,rgba(46,197,230,.28),transparent 70%),radial-gradient(40% 40% at 75% 35%,rgba(123,92,255,.28),transparent 70%),radial-gradient(45% 45% at 55% 85%,rgba(240,162,98,.2),transparent 70%)}
-main{text-align:center;max-width:34rem}
-.dot{width:64px;height:64px;margin:0 auto 26px;border-radius:50%;background:conic-gradient(from 0deg,#5CD6E8,#B48CFF,#E9B47F,#8BD45A,#5CD6E8);box-shadow:0 0 50px rgba(92,214,232,.35)}
-@media (prefers-reduced-motion:no-preference){.dot{animation:spin 8s linear infinite}}
-@keyframes spin{to{rotate:360deg}}
-h1{margin:0;font:750 clamp(32px,6vw,52px)/1.08 "Onest",sans-serif;letter-spacing:-.03em}
-p{color:#B0AFB9;margin:14px 0 28px}
-a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:#F4F2EE;color:#18191D;font-weight:600;text-decoration:none}
-a:focus-visible{outline:2px solid #9DF2E1;outline-offset:3px}
+@font-face{font-family:SX;src:url(/fonts/sofia-xc.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:SS;src:url(/fonts/sofia-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#121319;--ink:#F0EEE8;--mute:#C4C3BE;--acc:#F0A878;--g1:#2EC5E64D;--g2:#7B5CFF4D;--g3:#F0A26238;--g4:#6CC24A3D;--spot:rgba(255,255,255,.06);--dot:rgba(255,255,255,.09);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .0275 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light;--bg:#F4F1EB;--ink:#17181A;--mute:#4F4D49;--acc:#8F3D14;--g1:#2EC5E638;--g2:#7B5CFF2B;--g3:#F0A26240;--g4:#6CC24A2E;--spot:rgba(255,255,255,.45);--dot:rgba(23,24,26,.13);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .0275 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html{background:var(--bg)}
+/* background: the soft colour glows, light spot, grain and dots of the first site, standing still behind every section */
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:var(--grain),
+radial-gradient(560px circle at 70% 30%,var(--spot),transparent 60%),
+radial-gradient(36vmax circle at calc(100% - 6vmax) 100%,var(--g4),transparent),
+radial-gradient(36vmax circle at 18vmax calc(100% + 4vmax),var(--g3),transparent),
+radial-gradient(36vmax circle at calc(100% - 8vmax) 14vmax,var(--g2),transparent),
+radial-gradient(36vmax circle at 10vmax 4vmax,var(--g1),transparent)}
+body::after{background:radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/28px 28px;-webkit-mask:radial-gradient(60% 65% at 72% 45%,#000,transparent);mask:radial-gradient(60% 65% at 72% 45%,#000,transparent)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:grid;align-content:center;padding:32px max(7vw,20px);color:var(--ink);font:18px/1.5 SS,"Segoe UI",sans-serif}
+h1{font:500 clamp(58px,12vw,150px)/.86 SX,"Arial Narrow",sans-serif}
+h1 b{font-weight:800}
+p{color:var(--mute);margin:22px 0 26px;max-width:32em}
+a{border-radius:99px;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
 <main>
-  <div class="dot" aria-hidden="true"></div>
-  <h1>This page doesn't exist</h1>
+  <h1><b>Nothing</b> is here.</h1>
   <p>The link may be old or mistyped. Everything I've built is on the home page.</p>
   <a href="/">Go to the home page</a>
 </main>
