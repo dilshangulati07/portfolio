@@ -56,6 +56,7 @@ function pick(list, tab) {
     t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
     const p = document.getElementById(t.getAttribute('aria-controls'));
     p.hidden = !on;
+    if (!on) $$('video', p).forEach(v => v.pause());
     if (on && t !== last) easeIn(p);
   });
   slidePill(last, tab);
@@ -308,7 +309,7 @@ $$('.gal').forEach(g => {
 
 /* ---------- case studies live in the address, so each one can be linked and Back closes it ---------- */
 const TRIP = ['trips', 'metro', 'stay', 'kafe'];
-let wantShot = null, pushed = false, opener = null;
+let wantShot = null, wantFilm = false, pushed = false, opener = null;
 const bare = () => history.replaceState(null, '', location.pathname + location.search);
 function follow() {
   const id = location.hash.slice(1);
@@ -319,11 +320,12 @@ function follow() {
   $$('.case[open]').forEach(o => { if (o !== wanted) { o.dataset.quiet = '1'; o.close(); } });
   if (!wanted) { pushed = false; return; }
   if (wanted.open) return;
-  const list = $('[role=tablist]', wanted), screens = wantShot !== null;
-  pick(list, $$('[role=tab]', list)[screens ? 1 : 0]);
+  const list = $('[role=tablist]', wanted), screens = wantShot !== null, film = wantFilm && $('.play', wanted);
+  if (list) pick(list, $(film ? '[id^=cv-]' : screens ? '[id^=cs-]' : '[role=tab]', list));
   if (screens) show($('.gal', wanted), wantShot);
-  wantShot = null;
+  wantShot = null; wantFilm = false;
   wanted.showModal(); wanted.scrollTop = 0;
+  if (film) film.click();
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -331,6 +333,7 @@ document.addEventListener('click', e => {
   const box = a.closest('dialog');
   if (!box) opener = a; else if (box.id === 'jump') opener = $('#jb');
   wantShot = a.dataset.shot === undefined ? null : +a.dataset.shot;
+  wantFilm = a.dataset.film !== undefined;
   if (a.dataset.next !== undefined) { e.preventDefault(); history.replaceState(null, '', a.hash); follow(); }
   else pushed = true;
 });
@@ -342,6 +345,57 @@ $$('.case').forEach(d => {
     if (d.dataset.quiet) { delete d.dataset.quiet; return; }
     if (pushed) { pushed = false; history.back(); } else bare();
   });
+});
+
+/* ---------- videos: nothing is fetched until you ask for one, and it starts without sound. The whole file (under 5 MB) comes first and plays
+   from memory: the host doesn't send files in parts, so with a plain link you couldn't skip about in it, and an iPhone may not play it at all ---------- */
+$$('.film').forEach(film => {
+  const start = $('.play', film), label = $('.go span', start), say = $('.say', film), row = $('.btns', film), sound = $('.sound', row), words = label.textContent;
+  let video = null, stop = null;
+  const reset = () => {
+    if (stop) stop.abort();
+    if (video) { video.pause(); URL.revokeObjectURL(video.src); video.remove(); }
+    video = stop = null; label.textContent = words; start.hidden = false; row.hidden = true; say.textContent = '';
+  };
+  start.addEventListener('click', async () => {
+    if (stop) return;
+    const mine = stop = new AbortController();
+    const fail = () => {
+      if (stop !== mine) return;
+      reset();
+      const a = document.createElement('a'); a.href = film.dataset.src; a.textContent = 'Open the file instead'; a.target = '_blank'; a.rel = 'noopener';
+      say.append("The video didn't load. ", a);
+    };
+    label.textContent = 'Loading'; say.textContent = '';
+    try {
+      const r = await fetch(film.dataset.src, { signal: mine.signal });
+      if (!r.ok) throw new Error(r.status);
+      const file = await r.blob();
+      if (stop !== mine) return; // closed while it was loading
+      const had = document.activeElement === start;
+      video = document.createElement('video');
+      video.controls = video.playsInline = video.muted = true;
+      video.width = 1280; video.height = 720;
+      video.poster = $('img', start).currentSrc;
+      video.setAttribute('aria-label', $('.cap', film).textContent);
+      video.addEventListener('volumechange', () => { sound.textContent = `Turn sound ${video.muted || !video.volume ? 'on' : 'off'}`; });
+      video.addEventListener('error', () => { // a browser that can't play from memory gets the plain link
+        if (stop !== mine) return;
+        if (!video.src.startsWith('blob:')) return fail();
+        URL.revokeObjectURL(video.src); video.src = film.dataset.src; video.play().catch(() => {});
+      });
+      video.src = URL.createObjectURL(file);
+      start.after(video); start.hidden = true; row.hidden = false; sound.textContent = 'Turn sound on';
+      if (had) video.focus({ preventScroll: true });
+      if (!film.closest('[role=tabpanel][hidden]')) video.play().catch(() => {}); // a phone saving power may say no; the controls are there
+    } catch (e) { fail(); }
+  });
+  sound.addEventListener('click', () => {
+    const on = video.muted || !video.volume;
+    video.muted = !on; if (on && !video.volume) video.volume = 1;
+    if (on && (video.paused || video.ended)) video.play().catch(() => {});
+  });
+  film.closest('dialog').addEventListener('close', reset);
 });
 
 /* ---------- filter ---------- */
