@@ -347,7 +347,7 @@ $$('.case').forEach(d => {
   });
 });
 
-/* ---------- videos: nothing is fetched until you ask for one, and it starts without sound. The whole file (under 5 MB) comes first and plays
+/* ---------- videos: nothing is fetched until you ask for one, and it starts without sound. The whole file (under 5 MB, the game trailer about 15) comes first and plays
    from memory: the host doesn't send files in parts, so with a plain link you couldn't skip about in it, and an iPhone may not play it at all ---------- */
 $$('.film').forEach(film => {
   const start = $('.play', film), label = $('.go span', start), say = $('.say', film), row = $('.btns', film), sound = $('.sound', row), words = label.textContent;
@@ -370,7 +370,12 @@ $$('.film').forEach(film => {
     try {
       const r = await fetch(film.dataset.src, { signal: mine.signal });
       if (!r.ok) throw new Error(r.status);
-      const file = await r.blob();
+      const all = +r.headers.get('content-length'), from = r.body && all ? r.body.getReader() : null, parts = [];
+      for (let got = 0, part; from && !(part = await from.read()).done;) { // says how far it is, the game trailer is a big file
+        parts.push(part.value); got += part.value.length;
+        if (stop === mine) label.textContent = `Loading ${Math.min(99, Math.round(got / all * 100))}%`;
+      }
+      const file = from ? new Blob(parts, { type: 'video/mp4' }) : await r.blob();
       if (stop !== mine) return; // closed while it was loading
       const had = document.activeElement === start;
       video = document.createElement('video');
