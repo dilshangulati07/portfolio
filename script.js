@@ -9,7 +9,7 @@ const store = (k, v) => { try { localStorage[k] = v; } catch (e) {} };
 
 /* ---------- Velos: scripted answers ---------- */
 const ANSWERS = {
-  built: { a: 'Me, a PC builder in 3D, a pet care app, four sites for Thailand and two horror games.', act: ['See all nine', '#work'] },
+  built: { a: 'Me, a PC builder in 3D, a pet care app, four sites for Thailand and three games.', act: ['See all ten', '#work'] },
   january: { a: 'Yes. Dilshan is looking for an internship in Bangkok from January 2027.', act: ['Get in touch', '#contact'] },
   fast: { a: '1.8 seconds for a command and 2.3 for a chat. I used to take 25.', act: ['How that was done', '#case-velos'] },
   work: { a: "Plan first, build fast, and let the tests decide when it's done. I have 877 of them.", act: ['See the whole loop', '#how'] },
@@ -470,7 +470,7 @@ function flipTheme() {
 $('#theme').addEventListener('click', flipTheme);
 
 /* ---------- header: a background once you scroll, and a line under the part you are reading ---------- */
-const navA = $$('.bar nav a'), parts = ['#top', '#work', '#tlf', '#velos', '#thailand', '#rigsmith', '#more', '#how', '#about', '#contact'].map(s => $(s));
+const navA = $$('.bar nav a'), parts = ['#top', '#work', '#tlf', '#gravity', '#velos', '#thailand', '#rigsmith', '#more', '#how', '#about', '#contact'].map(s => $(s));
 let tops = [], tick = 0;
 function ride() {
   tick = 0;
@@ -480,7 +480,7 @@ function ride() {
   let i = tops.length - 1;
   while (i > 0 && tops[i] > y) i--;
   if (scrollY >= root.scrollHeight - innerHeight - 4 && scrollY > 4) i = tops.length - 1;
-  const here = { tlf: 'work', velos: 'work', rigsmith: 'work', more: 'work' }[parts[i].id] || parts[i].id;
+  const here = { tlf: 'work', gravity: 'work', velos: 'work', rigsmith: 'work', more: 'work' }[parts[i].id] || parts[i].id;
   navA.forEach(a => { const on = a.hash === '#' + here; a.classList.toggle('here', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
 }
 addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(ride); }, { passive: true });
