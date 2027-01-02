@@ -448,9 +448,9 @@ dialog:focus-visible{outline:0}
   .gal .thumbs{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media (max-width:699px){.grid li:first-child:nth-last-child(odd){grid-column:1/-1}}
-/* all eleven: three large on top, then two rows of four */
-@media (min-width:1000px){.grid:not(:has([hidden])){grid-template-columns:repeat(12,minmax(0,1fr))}.grid:not(:has([hidden])) li{grid-column:span 3}.grid:not(:has([hidden])) li:nth-child(-n+3){grid-column:span 4}.grid:not(:has([hidden])) li:nth-child(n+4) b{font-size:calc(var(--u)*27)}}
-@media (min-width:700px) and (max-width:999px){.grid:not(:has([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}.grid:not(:has([hidden])) li{grid-column:span 2}.grid:not(:has([hidden])) li:nth-child(-n+2){grid-column:span 3}}
+/* all twelve: three rows of four */
+@media (min-width:1000px){.grid:not(:has([hidden])){grid-template-columns:repeat(4,minmax(0,1fr))}.grid:not(:has([hidden])) li b{font-size:calc(var(--u)*27)}}
+@media (min-width:700px) and (max-width:999px){.grid:not(:has([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){
   .case{width:100vw;height:100dvh;border:0;margin:0}
   .chead{padding:16px 20px 10px}
